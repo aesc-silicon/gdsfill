@@ -151,7 +151,7 @@ def _fill_square(pdk, layer: str, tile, annotated_cell, parameter: SquareParamet
 
     if parameter.max_depth == 0:
         return (closest[1], round(closest[0] - parameter.density, 2))
-    if closest[0] > min_fill and closest[0] < max_fill:
+    if min_fill < closest[0] < max_fill:
         return (closest[1], round(closest[0] - parameter.density, 2))
 
     min_size = min(parameter.position[0], closest[2])
