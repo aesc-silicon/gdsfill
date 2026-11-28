@@ -35,6 +35,9 @@ pub fn run(gds_file: &Path, ctx: RunContext, debug: bool, dryrun: bool, verbose:
     for (_, layer) in &fill_targets {
         needed.insert((layer.gds_layer, layer.drawing_datatype));
         needed.insert((layer.gds_layer, layer.fill_datatype));
+        if let Some(dt) = layer.nofill_datatype {
+            needed.insert((layer.gds_layer, dt));
+        }
     }
 
     // Keepout builders read additional layers (e.g. GatPoly, Cont, NWell for IHP).
