@@ -239,6 +239,10 @@ const TRANS_ACTIV_SPACE_UM: f64 = 1.0;
 const TRANS_METAL_SPACE_UM: f64 = 1.0;
 const TRANS_TOPMETAL_SPACE_UM: f64 = 4.9;
 
+// Blocks fill on Metal1 to TopMetal2 (not on Activ/GatPoly), like the PDK filler.
+const NOMETFILLER_LAYER:    i16 = 160;
+const NOMETFILLER_DATATYPE: i16 = 0;
+
 // Core boundary layer (prBoundary shapes marking the digital standard-cell area)
 const CORE_LAYER:      i16 = 189;
 const CORE_DATATYPE:   i16 = 4;
@@ -262,6 +266,7 @@ pub fn needed_layers() -> &'static [(i16, i16)] {
         (PWBLK_LAYER,    PWBLK_DATATYPE),
         (TRANS_LAYER,    TRANS_DATATYPE),
         (CORE_LAYER,     CORE_DATATYPE),
+        (NOMETFILLER_LAYER, NOMETFILLER_DATATYPE),
     ]
 }
 
@@ -350,12 +355,14 @@ fn keepout_gatpoly(map: &LayerMap, layer: &PdkLayer, dbu: f64) -> Vec<Polygon<f6
 fn keepout_metal(map: &LayerMap, layer: &PdkLayer, dbu: f64) -> Vec<Polygon<f64>> {
     let mut ko = base_keepout(map, layer, METAL_SPACE_UM / dbu);
     ko.extend(offset_polygons(map.polygons(TRANS_LAYER, TRANS_DATATYPE), TRANS_METAL_SPACE_UM / dbu));
+    ko.extend(map.polygons(NOMETFILLER_LAYER, NOMETFILLER_DATATYPE).iter().cloned());
     ko
 }
 
 fn keepout_topmetal(map: &LayerMap, layer: &PdkLayer, dbu: f64) -> Vec<Polygon<f64>> {
     let mut ko = base_keepout(map, layer, TOPMETAL_SPACE_UM / dbu);
     ko.extend(offset_polygons(map.polygons(TRANS_LAYER, TRANS_DATATYPE), TRANS_TOPMETAL_SPACE_UM / dbu));
+    ko.extend(map.polygons(NOMETFILLER_LAYER, NOMETFILLER_DATATYPE).iter().cloned());
     ko
 }
 
