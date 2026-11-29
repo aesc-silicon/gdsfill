@@ -35,7 +35,7 @@ path = "src/main.rs"
 clap = { version = "4", features = ["derive"] }
 gds21 = "3.0.0-pre.2"
 serde = { version = "1", features = ["derive"] }
-serde_yml = "0.0.12"
+serde_norway = "0.9"
 flate2 = "1"
 anyhow = "1.0.102"
 gzp = "2.0.2"
