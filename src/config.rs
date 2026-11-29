@@ -15,7 +15,7 @@ pub struct LayerFillConfig {
     /// Acceptable deviation from the target in percent.
     pub deviation: f64,
     /// Optional algorithm override (falls back to PDK default order).
-    pub algorithm: Option<serde_yml::Value>,
+    pub algorithm: Option<serde_norway::Value>,
 }
 
 /// Top-level fill configuration file (`--config-file`).
@@ -30,7 +30,7 @@ impl FillConfig {
     /// Parse a YAML config file from `path`.
     pub fn from_file(path: &Path) -> Result<Self> {
         let content = std::fs::read_to_string(path)?;
-        Ok(serde_yml::from_str(&content)?)
+        Ok(serde_norway::from_str(&content)?)
     }
 
     /// Return the names of all layers listed in the config, or an empty vec if
